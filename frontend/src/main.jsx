@@ -20,6 +20,7 @@ function App(){
  const [taskTitle,setTaskTitle]=useState(""),[taskDesc,setTaskDesc]=useState(""),[priority,setPriority]=useState("Medium"),[dueDate,setDueDate]=useState(""),[assigneeId,setAssigneeId]=useState(""),[taskStatus,setTaskStatus]=useState("Todo");
  const [members,setMembers]=useState([]),[editingTask,setEditingTask]=useState(null),[taskPage,setTaskPage]=useState(1);
  const [filter,setFilter]=useState("All"),[priorityFilter,setPriorityFilter]=useState("All"),[search,setSearch]=useState(""),[modal,setModal]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState("");
+ const [taskView,setTaskView]=useState("board");
  const headers = token;
  async function load(){
   try { const [me,p,s]=await Promise.all([request("/api/auth/me",headers),request("/api/projects",headers),request("/api/projects/dashboard",headers)]);
