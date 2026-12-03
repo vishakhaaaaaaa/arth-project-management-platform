@@ -41,7 +41,7 @@ class TaskIn(BaseModel):
     title: str = Field(min_length=2, max_length=200)
     description: str = ""
     priority: Literal["Low", "Medium", "High"] = "Medium"
-    status: Literal["Todo", "In Progress", "Done"] = "Todo"
+    status: Literal["Todo"] = "Todo"
     assignee_id: Optional[int] = None
     due_date: Optional[date] = None
 
