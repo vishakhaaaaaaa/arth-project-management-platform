@@ -46,19 +46,32 @@ Open:
 
 Stop services with `docker compose down`. Add `-v` only if you intentionally want to delete the local PostgreSQL data volume.
 
-## Run backend locally
+## Run locally without Docker (Codespaces or development)
+
+Use Python 3.12 and Node.js 20. From the repository root, create the virtual environment and install backend dependencies:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r backend/requirements.txt
+```
+
+Start the API in terminal 1:
 
 ```bash
 cd backend
-python -m venv .venv
-# Windows: .venv\\Scripts\\activate
-# macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-# Set DATABASE_URL and SECRET_KEY in your shell, or use SQLite default
-uvicorn app.main:app --reload
+../.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-The default local database is SQLite at `backend/arth.db`. For Docker, Compose supplies PostgreSQL.
+Start the frontend in terminal 2:
+
+```bash
+cd frontend
+npm install
+npm run dev -- --host 0.0.0.0
+```
+
+Open the forwarded Vite port **5173**. The Vite development proxy forwards `/api`, `/health`, `/docs` and `/openapi.json` to the API on port 8000. The default local database is SQLite at `backend/arth.db`; Docker Compose supplies PostgreSQL.
 
 ## Run tests
 
