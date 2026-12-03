@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { LayoutDashboard, FolderKanban, CheckSquare, Plus, LogOut, Search, Users, CalendarDays, ArrowUpRight, CircleCheck, Clock3, AlertCircle, X } from "lucide-react";
 import "./style.css";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const API = import.meta.env.VITE_API_URL || "";
 async function request(path, token, options={}) {
   const res = await fetch(API + path, { ...options, headers: { "Content-Type":"application/json", ...(token?{Authorization:"Bearer "+token}:{}), ...(options.headers||{}) } });
   if (res.status === 204) return null;
