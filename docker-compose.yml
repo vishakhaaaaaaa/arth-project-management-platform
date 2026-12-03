@@ -4,25 +4,38 @@ services:
     ports:
       - "8000:8000"
     environment:
-      DATABASE_URL: postgresql+psycopg://arth:arth@db:5432/arth
-      JWT_SECRET: change-this-in-production
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-arth}:${POSTGRES_PASSWORD:-arth}@db:5432/${POSTGRES_DB:-arth}
+      SECRET_KEY: ${SECRET_KEY:-local-development-secret-change-before-deploy}
+      ACCESS_TOKEN_MINUTES: ${ACCESS_TOKEN_MINUTES:-60}
     depends_on:
       db:
         condition: service_healthy
+    restart: unless-stopped
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+    restart: unless-stopped
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: arth
-      POSTGRES_PASSWORD: arth
-      POSTGRES_DB: arth
+      POSTGRES_USER: ${POSTGRES_USER:-arth}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-arth}
+      POSTGRES_DB: ${POSTGRES_DB:-arth}
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U arth -d arth"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-arth} -d ${POSTGRES_DB:-arth}"]
       interval: 5s
       timeout: 5s
       retries: 10
+    restart: unless-stopped
 volumes:
   postgres_data:
