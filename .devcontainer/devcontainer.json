@@ -1,0 +1,36 @@
+{
+  "name": "ARTH Project Management Platform",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-dind:2": {}
+  },
+  "forwardPorts": [
+    8000,
+    5173,
+    5432
+  ],
+  "portsAttributes": {
+    "5173": {
+      "label": "ARTH Frontend",
+      "onAutoForward": "openBrowser"
+    },
+    "5432": {
+      "label": "PostgreSQL",
+      "onAutoForward": "silent"
+    },
+    "8000": {
+      "label": "ARTH API",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "cd backend && python -m pip install -r requirements.txt && cd ../frontend && npm install",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "dbaeumer.vscode-eslint"
+      ]
+    }
+  }
+}
