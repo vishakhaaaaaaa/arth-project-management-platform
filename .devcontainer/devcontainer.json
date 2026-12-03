@@ -6,10 +6,15 @@
   },
   "forwardPorts": [
     8000,
+    3000,
     5173,
     5432
   ],
   "portsAttributes": {
+    "3000": {
+      "label": "ARTH Web App",
+      "onAutoForward": "openBrowser"
+    },
     "5173": {
       "label": "ARTH Frontend",
       "onAutoForward": "openBrowser"
