@@ -8,3 +8,86 @@
 .priority-filter{border:1px solid #e4e8ee;border-radius:7px;background:#fff;color:#758191;padding:7px 9px;font-size:10px}.task-action{color:#98a2b0}.task-action:hover{background:#edf2e8;color:#526f35}.task-check.checked{color:#75ae5d}
 
 .member-list{border-top:1px solid #edf0f3;margin-top:18px;padding-top:14px;display:grid;gap:8px}.member-list>b{font-size:11px;color:#536073}.member-item{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f2f5;font-size:11px}.member-item span{display:grid;gap:3px}.member-item small{font-size:10px;color:#929dac}.load-more-wrap{display:flex;justify-content:center;padding:14px}.load-more-wrap .secondary{background:#f8fafc}
+
+
+/* ARTH visual refresh — warm editorial dashboard + kanban workspace */
+:root{background:#f5f5f2;color:#202a35;font-family:'DM Sans',sans-serif}
+body{background:#f5f5f2}
+.sidebar{background:#172334;padding:30px 19px 22px;width:264px}
+.brand{font-size:23px;padding-bottom:48px;letter-spacing:2.5px}
+.brand-mark{width:34px;height:34px;border-radius:11px;box-shadow:0 5px 16px #c9f36b35}
+.workspace-label,.side-section{letter-spacing:1.8px;font-size:10px}
+.nav{padding:14px 13px;border-radius:11px;font-size:13px;margin-bottom:5px}
+.nav.active{background:#29394c;box-shadow:inset 3px 0 #c9f36b}
+.side-section{padding-top:37px}
+.project-link{padding:10px 12px;border-radius:9px}
+.project-link.chosen{background:#29394c}
+.main{margin-left:264px}
+.topbar{height:72px;padding:0 48px;background:#fffefa;border-color:#ecece6}
+.content{max-width:1380px;padding:37px 48px 26px}
+.hero-panel{min-height:220px;border-radius:19px;background:linear-gradient(112deg,#f0f2e8 0%,#e8eddd 54%,#dce8c9 100%);padding:31px 38px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;margin-bottom:25px}
+.hero-copy{position:relative;z-index:1;max-width:570px}
+.hero-copy .eyebrow{display:flex;align-items:center;gap:7px;color:#65764f}
+.hero-copy h1{font:800 clamp(26px,3vw,36px)/1.2 Manrope;letter-spacing:-1.5px;margin:13px 0 8px;color:#202d26}
+.hero-copy p{font-size:13px;color:#6f7c6a;margin:0 0 20px;max-width:440px;line-height:1.65}
+.hero-copy .primary{background:#1c2c3c;border-radius:9px;padding:12px 17px}
+.hero-art{width:245px;height:170px;position:relative;flex-shrink:0}
+.hero-orbit{position:absolute;border:1px solid #9bab7c88;border-radius:50%;transform:rotate(-25deg)}
+.orbit-one{width:220px;height:110px;top:24px;left:10px}
+.orbit-two{width:175px;height:150px;top:8px;left:33px;transform:rotate(35deg)}
+.hero-sticker{position:absolute;top:45px;left:88px;width:82px;height:82px;border-radius:23px;background:#fffefa;box-shadow:0 12px 30px #596c3b20;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#668044;gap:1px;transform:rotate(7deg)}
+.hero-sticker b{font:800 23px Manrope;color:#26362b}
+.hero-sticker small{font-size:9px;color:#89947d}
+.hero-spark{position:absolute;right:5px;top:15px;font-size:32px;color:#829963}
+.stats{gap:15px;margin-bottom:38px}
+.stat{border:1px solid #ebece6;border-radius:14px;padding:19px 20px;box-shadow:0 5px 18px #27332606}
+.stat-icon{width:43px;height:43px;border-radius:13px}
+.stat span{font-size:11px}
+.stat b{font-size:27px}
+.section-head{margin-bottom:18px}
+.section-head h2{font-size:19px}
+.project-grid{gap:17px}
+.project-card{border:1px solid #e8eae3;border-radius:15px;padding:21px;box-shadow:0 5px 18px #27332606}
+.project-card:hover{box-shadow:0 13px 28px #27332612;border-color:#cbd6b9}
+.project-icon{width:42px;height:42px;border-radius:13px;background:#edf2e4}
+.project-card h3{font-size:16px}
+.empty{border:1px dashed #d7ddce;border-radius:16px;background:#fffefa;padding:64px 20px}
+.empty-icon{border-radius:15px;background:#eff4e6}
+.primary{border-radius:9px}
+.secondary{border-radius:9px}
+.page-heading{align-items:center;margin-bottom:26px}
+.page-heading h1{font-size:31px}
+.heading-actions{justify-content:flex-end}
+.compact{margin-bottom:24px}
+.task-toolbar{background:#fffefa;border:1px solid #e9ebe4;border-radius:13px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
+.filters{align-items:center;flex-wrap:wrap}
+.filter{padding:9px 13px;border-radius:8px}
+.active-filter{background:#eaf0e2;color:#486333}
+.task-tools{display:flex;align-items:center;gap:10px}
+.search{height:37px;border-radius:9px;background:#fff}
+.search input{width:165px}
+.view-switch{display:flex;gap:3px;background:#f0f2ed;padding:3px;border-radius:9px}
+.view-switch button{border:0;background:transparent;color:#879184;border-radius:7px;padding:7px 9px;display:grid;place-items:center}
+.view-switch button.selected{background:#fff;color:#3e5930;box-shadow:0 1px 4px #17233414}
+.kanban-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:16px;align-items:start}
+.kanban-column{background:#eef0eb;border:1px solid #e6e9e1;border-radius:14px;padding:13px;min-height:235px}
+.kanban-heading{display:flex;align-items:center;gap:9px;padding:3px 3px 13px;color:#4d5960;font-size:12px}
+.kanban-heading small{margin-left:auto;background:#e1e5dc;border-radius:6px;padding:3px 7px;color:#778174;font-size:10px}
+.kanban-dot{width:8px;height:8px;border-radius:50%;background:#9ba58f}
+.kanban-dot.in-progress{background:#75a7d6}.kanban-dot.done{background:#81ad69}
+.kanban-card{background:#fffefa;border:1px solid #e8eae4;border-radius:11px;padding:13px;margin-bottom:9px;box-shadow:0 3px 10px #17233408}
+.kanban-card-top{display:flex;align-items:center;justify-content:space-between}
+.kanban-card h3{font:700 13px Manrope;line-height:1.4;margin:10px 0 6px;color:#273342}
+.kanban-card p{font-size:10px;line-height:1.55;color:#89938e;margin:0 0 12px}
+.kanban-card-foot{display:flex;align-items:center;gap:7px;border-top:1px solid #f0f1ec;padding-top:9px;color:#929c93;font-size:9px}
+.kanban-card-foot span{display:flex;align-items:center;gap:5px;margin-right:auto}
+.complete-mini{border:0;background:#edf4e8;color:#67934d;border-radius:7px;padding:5px;display:grid}
+.column-empty{border:1px dashed #d7ddd2;border-radius:9px;padding:19px 8px;text-align:center;color:#a1aaa0;font-size:10px;background:#f5f6f2}
+.add-card{border:0;background:transparent;color:#7e8a7a;font-size:10px;display:flex;align-items:center;gap:6px;padding:9px 4px}
+.add-card:hover{color:#435c35}
+.task-list{border-radius:13px;margin-top:15px}
+.task-row{padding:15px 18px;min-height:76px}
+.content footer{margin-top:50px}
+.auth-art{background:#172334}
+@media(max-width:1050px){.content{padding:30px 27px}.topbar{padding:0 27px}.hero-art{opacity:.75}.kanban-board{gap:10px}.kanban-column{padding:10px}}
+@media(max-width:760px){.sidebar{width:66px;padding:20px 9px}.main{margin-left:66px}.content{padding:24px 15px}.hero-panel{padding:25px 22px;min-height:190px}.hero-art{position:absolute;right:-55px;opacity:.28}.hero-copy h1{font-size:26px}.stats{grid-template-columns:repeat(2,1fr)}.compact{grid-template-columns:repeat(3,1fr)}.task-toolbar{align-items:stretch;flex-direction:column}.task-tools{width:100%}.search{flex:1}.search input{width:100%}.kanban-board{grid-template-columns:1fr;overflow:visible}.kanban-column{min-height:0}.heading-actions{justify-content:flex-start}.page-heading{gap:14px}.page-heading h1{font-size:25px}}
